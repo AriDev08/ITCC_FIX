@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Forum Chat</title>
+  <link rel="stylesheet" href="css/forum.css" />
+</head>
+
+<body>
+  <header class="navbar" role="navigation" aria-label="Navigasi utama">
+    <div class="logo" tabindex="0" aria-label="PD Security">
+      <div class="ring" style="
+            background: linear-gradient(
+              90deg,
+              rgba(0, 217, 255, 0.06),
+              rgba(0, 200, 255, 0.02)
+            );
+            border-radius: 12px;
+          "></div>
+      <div class="title" aria-hidden="false">PD</div>
+      <div class="mark" aria-hidden="true" title="PD Security">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true">
+          <path d="M12 2l7 3v5c0 5.25-3.75 9.74-7 11-3.25-1.26-7-5.75-7-11V5l7-3z" fill="currentColor" opacity="0.12" />
+          <path d="M12 2l7 3v5c0 5.25-3.75 9.74-7 11-3.25-1.26-7-5.75-7-11V5l7-3z" stroke="currentColor"
+            stroke-width="1" fill="none" />
+          <path d="M12 9a2 2 0 00-2 2v1h4v-1a2 2 0 00-2-2z" fill="currentColor" />
+        </svg>
+      </div>
+    </div>
+
+    <button id="hamburger" class="hamburger" aria-controls="navMenu" aria-expanded="false"
+      aria-label="Buka menu navigasi">
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </button>
+
+    <div id="overlay" class="overlay" tabindex="-1" aria-hidden="true"></div>
+
+    <nav id="navMenu" class="nav-menu" role="navigation" aria-label="Menu utama" aria-hidden="true">
+      <a href="index.html" tabindex="-1">HOME</a>
+      <a href="forum.html" tabindex="-1">FORUM</a>
+      <a href="portofolio.html"tabindex="-1">PORTOFOLIO</a>
+
+      <div class="nav-bottom" aria-hidden="false">
+        <div class="socials" role="list">
+          <a href="#" role="listitem" aria-label="Instagram" tabindex="0">
+            <span class="letter">I</span>
+            <span class="icon" aria-hidden="true">
+              <img src="assets/img/sosialmedia/instagram.png" />
+            </span>
+          </a>
+          <a href="#" role="listitem" aria-label="TikTok" tabindex="0">
+            <span class="letter">T</span>
+            <span class="icon" aria-hidden="true">
+              <img src="assets/img/sosialmedia/tiktok.png"/>
+            </span>
+          </a>
+          <a href="#" role="listitem" aria-label="Facebook" tabindex="0">
+            <span class="letter">F</span>
+            <span class="icon" aria-hidden="true">
+              <img src="assets/img/sosialmedia/facebook.png" />
+            </span>
+          </a>
+          <a href="#" role="listitem" aria-label="Discord" tabindex="0">
+            <span class="letter">D</span>
+            <span class="icon" aria-hidden="true">
+              <img src="assets/img/sosialmedia/discord.png" />
+            </span>
+          </a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="app" role="main" aria-label="Forum Chat">
+    <aside class="card channels" aria-label="Channels">
+      <div class="top">
+        <h3>Channels</h3>
+        <div style="font-size: 12px; color: var(--muted)">3 online</div>
+      </div>
+
+      <div class="channel-search">
+        <input id="channelSearch" placeholder="Cari channel..." aria-label="Cari channel" />
+      </div>
+
+      <div style="margin-top: 8px; font-size: 12px; color: var(--muted)">
+        Kategori:
+      </div>
+      <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px">
+        <div class="cat-chip" data-cat="all" id="cat-all" tabindex="0">
+          All
+        </div>
+        <div class="cat-chip" data-cat="showcase" tabindex="0">Showcase</div>
+        <div class="cat-chip" data-cat="question" tabindex="0">Question</div>
+        <div class="cat-chip" data-cat="announcement" tabindex="0">
+          Announcement
+        </div>
+        <div class="cat-chip" data-cat="resource" tabindex="0">Resource</div>
+      </div>
+
+      <div class="channel-list" id="channelList" role="list">
+        <div class="channel active" data-channel="general" role="listitem" tabindex="0">
+          <div class="dot"></div>
+          <div class="name"># general</div>
+          <div class="meta">45</div>
+        </div>
+        <div class="channel" data-channel="attackers" role="listitem" tabindex="0">
+          <div class="dot"></div>
+          <div class="name"># attackers</div>
+          <div class="meta">18</div>
+        </div>
+        <div class="channel" data-channel="defenders" role="listitem" tabindex="0">
+          <div class="dot"></div>
+          <div class="name"># defenders</div>
+          <div class="meta">18</div>
+        </div>
+        <div class="channel" data-channel="planners" role="listitem" tabindex="0">
+          <div class="dot"></div>
+          <div class="name"># planners</div>
+          <div class="meta">29</div>
+        </div>
+        <div class="channel" data-channel="collaborator" role="listitem" tabindex="0">
+          <div class="dot"></div>
+          <div class="name"># collaborator</div>
+          <div class="meta">29</div>
+        </div>
+      </div>
+    </aside>
+
+    <section class="card chat" aria-live="polite">
+      <div class="chat-header">
+        <div class="toprow">
+          <div class="title">
+            <h2 id="channelTitle"># general</h2>
+            <p id="channelDesc">Tempat diskusi umum &amp; showcase desain</p>
+          </div>
+          <div class="controls" style="gap: 12px"></div>
+        </div>
+
+        <div class="category-bar" id="categoryBar" aria-label="Category filter">
+          <div class="cat-search" style="margin-left: auto">
+            <input id="catSearch" placeholder="Cari kategori..." aria-label="Cari kategori" />
+          </div>
+        </div>
+      </div>
+
+      <div class="chat-body" id="chatBody" tabindex="0" aria-label="Daftar pesan">
+        <div class="messages" id="messages" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <aside class="card users" aria-label="Users online">
+      <div style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
+          ">
+        <div style="font-weight: 700; color: var(--neon)">Online</div>
+        <div style="font-size: 12px; color: var(--muted)">12</div>
+      </div>
+
+      <div id="userList">
+        <div class="user">
+          <div class="avatar"></div>
+          <div class="uinfo">
+            <div class="uname">Ari</div>
+            <div class="urole">attackers</div>
+          </div>
+        </div>
+        <div class="user">
+          <div class="avatar"></div>
+          <div class="uinfo">
+            <div class="uname">denys</div>
+            <div class="urole">defenders</div>
+          </div>
+        </div>
+        <div class="user">
+          <div class="avatar"></div>
+          <div class="uinfo">
+            <div class="uname">deandra</div>
+            <div class="urole">planners</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <div class="composer-wrap" id="composerWrap">
+    <div class="code-area" id="codeArea" aria-hidden="true">
+      <div class="controls">
+        <select id="codeLang" aria-label="Pilih bahasa kode">
+          <option value="javascript">JavaScript</option>
+          <option value="html">HTML</option>
+          <option value="css">CSS</option>
+          <option value="python">Python</option>
+          <option value="c">C</option>
+          <option value="cpp">C++</option>
+          <option value="java">Java</option>
+          <option value="text">Plain text</option>
+        </select>
+      </div>
+      <textarea id="codeTextarea" placeholder="Tempel kodemu di sini..." aria-label="Area kode"></textarea>
+    </div>
+
+    <div class="composer" aria-label="Area kirim pesan">
+      <div class="input" role="region" aria-label="Message input">
+        <textarea id="inputMsg" placeholder="Tulis pesan..." aria-label="Tulis pesan"></textarea>
+        <button class="btn" id="sendBtn" aria-label="Kirim pesan">
+          Kirim
+        </button>
+      </div>
+
+      <div style="
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-left: 8px;
+          ">
+        <select id="msgCategorySelect" title="Pilih kategori pesan" class="chip" aria-label="Kategori pesan">
+          <option value="showcase">Showcase</option>
+          <option value="question">Question</option>
+          <option value="announcement">Announcement</option>
+          <option value="resource">Resource</option>
+        </select>
+
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <button class="chip" id="toggleCodeBtn" title="Share code (buka area kode)">
+            Code
+          </button>
+          <button class="chip" id="clearBtn" title="Clear input">
+            Clear
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/forum.js"></script>
+</body>
+</html>
